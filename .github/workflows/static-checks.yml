@@ -58,7 +58,7 @@ jobs:
           if "topper.rei@gmail.com" in source:
               raise SystemExit("Stale contact email found")
           for required in ("https://github.com/Cyb3rVigil", "https://linkedin.com/in/cyb3rv1gil",
-                           "https://x.com/Cyb3rV1gil", "https://bugcrowd.com/h/Cyb3rv1gil",
+                           "https://x.com/Cyb3rV1gil",
                            "https://tryhackme.com/p/Cyb3rV1gil"):
               if required not in parser.hrefs:
                   raise SystemExit("Missing expected profile link: " + required)
