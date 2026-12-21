@@ -10,7 +10,7 @@ h1,h2,h3,.sec-h{font-family:'Bricolage Grotesque',system-ui,sans-serif!important
 .btn{border-radius:99px}
 .hero{min-height:100svh;position:relative;background:radial-gradient(90% 60% at 50% 110%,#1d5c5a66,transparent)}
 #scanCanvas{position:absolute;inset:0;width:100%;height:100%}
-.hero__name{font-size:clamp(3.6rem,13vw,11rem)!important;line-height:.86}
+.hero__name{font-size:clamp(3.4rem,min(12vw,17vh),10rem)!important;line-height:.86}
 .hero__fn,.hero__ln{display:block;color:var(--t1)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
 .tag{position:absolute;font:500 .75rem 'JetBrains Mono',monospace;color:#08181c;background:var(--vio);padding:5px 10px;border-radius:6px;pointer-events:none;animation:pop 2.6s forwards;z-index:2}
 @keyframes pop{0%{opacity:0;transform:scale(.6)}12%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
@@ -30,3 +30,14 @@ h1,h2,h3,.sec-h{font-family:'Bricolage Grotesque',system-ui,sans-serif!important
 .pcard,.stat-card,.iterm{border-radius:24px}
 .stat-card__n{font-size:clamp(3rem,7vw,5.5rem)!important}
 @media(prefers-reduced-motion:reduce){.ticker div,.tag{animation:none}.loop article{position:static}.creed span{opacity:1}}
+.progress{position:fixed;left:0;top:0;width:100%;height:4px;background:var(--vio);transform-origin:0 0;transform:scaleX(0);z-index:999}
+.pcard,.stat-card,.iterm{background-image:radial-gradient(260px at var(--x,-300px) var(--y,-300px),#5eead42e,transparent)!important}
+.game{max-width:1100px;margin:0 auto 12vh;padding:0 5vw;text-align:center}
+.game h2{font-size:clamp(2.2rem,6vw,4.4rem);margin-bottom:12px}
+.game button{font:600 1rem 'Bricolage Grotesque',sans-serif;background:var(--em);color:#08181c;border:0;border-radius:99px;padding:12px 26px;margin-top:16px}
+.game .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
+.game .opts button{font:400 .9rem/1.6 'JetBrains Mono',monospace;background:var(--bg2);color:var(--t1);border:2px solid #ffffff1f;border-radius:18px;padding:28px 18px;margin:0;overflow-wrap:anywhere}
+.game .opts button.good{border-color:var(--em);background:#134a44}.game .opts button.bad{border-color:var(--vio);opacity:.6}
+.game .why{min-height:2em;margin-top:16px}
+#hero,main,footer{overflow-x:clip}.hero__inner,.loop article>*,.about__grid>*,.skills__grid>*{min-width:0}
+@media(max-width:700px){.tag{display:none}}
