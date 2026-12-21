@@ -1,7 +1,7 @@
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hero = document.getElementById('hero'), cv = document.getElementById('scanCanvas'), x = cv.getContext('2d');
-  const tags = ['lab_logged!', 'port 80 open', 'sqli_basics', 'header noted', 'fix documented', 'recon complete'];
+  const tags = ['lab_logged!', 'port 80 open', 'sqli_basics', 'header noted', 'fix documented', 'recon complete', 'CVE-2019-9053', 'xss_reflected', 'root flag'];
   let w, h, mx = -999, my = -999, visible = true;
   const size = () => { const d = devicePixelRatio || 1; w = cv.offsetWidth; h = cv.offsetHeight; cv.width = w * d; cv.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); if (calm) draw(0); };
   // Dot grid that a radar sweep and the pointer "scan"
@@ -50,4 +50,51 @@
     const id = setInterval(() => { target.textContent = s.slice(0, ++i); if (i >= s.length) clearInterval(id); }, 28);
   }), { threshold: .6 });
   document.querySelectorAll('[data-type]').forEach(p => io.observe(p));
+})();
+
+(() => {
+  // Scroll progress bar
+  const bar = document.body.appendChild(document.createElement('div'));
+  bar.className = 'progress';
+  addEventListener('scroll', () => bar.style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`, { passive: true });
+
+  // Spotlight follows the pointer over cards
+  document.querySelectorAll('.pcard,.stat-card,.iterm').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px');
+  }));
+
+  // Mini challenge: pick the safer line
+  const rounds = [
+    ['Which login query resists SQL injection?', '"SELECT * FROM users WHERE name=\'" + name + "\'"', 'db.execute("SELECT * FROM users WHERE name=?", [name])', 'Parameters keep input as data, so it cannot change the query.'],
+    ['Which line shows a comment safely?', 'box.textContent = comment', 'box.innerHTML = comment', 'textContent never treats input as HTML, which blocks script injection.'],
+    ['Which password storage is safer?', 'store(md5(password))', 'store(argon2.hash(password))', 'Argon2 is slow and salted by design. MD5 is fast to crack.']
+  ];
+  const safe = [1, 0, 1];
+  const sec = document.createElement('section');
+  sec.className = 'game'; sec.setAttribute('aria-label', 'Spot the safer code');
+  document.querySelector('.loop').after(sec);
+  let n = 0, score = 0;
+  function show() {
+    if (n === rounds.length) {
+      sec.innerHTML = `<h2>You scored ${score} of ${rounds.length}</h2><button>Play again</button>`;
+      sec.querySelector('button').onclick = () => { n = score = 0; show(); };
+      return;
+    }
+    const [q, a, b, why] = rounds[n];
+    sec.innerHTML = `<h2>Can you spot the safer line?</h2><p>${q}</p><div class="opts"><button></button><button></button></div><p class="why" aria-live="polite"></p>`;
+    const btns = sec.querySelectorAll('.opts button');
+    btns.forEach((el, i) => {
+      el.textContent = i ? b : a;
+      el.onclick = () => {
+        const ok = i === safe[n]; score += ok;
+        btns.forEach((o, k) => { o.disabled = true; o.classList.add(k === safe[n] ? 'good' : 'bad'); });
+        sec.querySelector('.why').textContent = (ok ? 'Correct. ' : 'Not quite. ') + why;
+        const next = sec.appendChild(document.createElement('button'));
+        next.textContent = ++n < rounds.length ? 'Next round' : 'See score';
+        next.onclick = show;
+      };
+    });
+  }
+  show();
 })();
