@@ -604,7 +604,7 @@ ${['Kali Linux','Nmap','Burp Suite','Wireshark','Metasploit',
         contact: () => `<div class="t-block">
 <div class="t-line t-dim" style="margin-bottom:8px">Contact Information:</div>
 <div class="t-line"><span class="t-em">Email:    </span>official.cyb3rvigil@gmail.com</div>
-<div class="t-line"><span class="t-em">LinkedIn: </span>linkedin.com/in/cyb3rvigil</div>
+<div class="t-line"><span class="t-em">LinkedIn: </span>linkedin.com/in/cyb3rv1gil</div>
 <div class="t-line"><span class="t-em">GitHub:   </span>github.com/Cyb3rVigil</div>
 <div class="t-line t-dim" style="margin-top:6px">Use the contact links below to get in touch.</div>
 </div>`,
