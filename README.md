@@ -183,7 +183,7 @@ skills_in_progress = [
 
 &nbsp;&nbsp;
 
-<a href="https://www.linkedin.com/in/cyb3rvigil/" target="_blank">
+<a href="https://www.linkedin.com/in/cyb3rv1gil/" target="_blank">
 <img src="https://img.shields.io/badge/LinkedIn-Cyb3rVigil-00FF41?style=for-the-badge&logo=linkedin&logoColor=black"/>
 </a>
 
